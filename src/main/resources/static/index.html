@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Personal Finance</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Personal Finance">
+            <span class="brand-mark">PF</span>
+            <span>Personal Finance</span>
+        </a>
+        <button class="ghost-button is-hidden" id="logoutButton" type="button">Logout</button>
+    </header>
+
+    <main>
+        <section class="auth-view" id="authView" aria-labelledby="authTitle">
+            <div class="auth-panel">
+                <div>
+                    <p class="eyebrow">Willkommen</p>
+                    <h1 id="authTitle">Einloggen</h1>
+                </div>
+
+                <div class="segmented-control" aria-label="Anmeldemodus">
+                    <button class="segment is-active" type="button" data-auth-mode="login">Login</button>
+                    <button class="segment" type="button" data-auth-mode="register">Registrieren</button>
+                </div>
+
+                <form class="auth-form" id="authForm">
+                    <label>
+                        <span>E-Mail-Adresse</span>
+                        <input id="emailInput" name="email" type="email" autocomplete="email" required>
+                    </label>
+
+                    <label>
+                        <span>Passwort</span>
+                        <input id="passwordInput" name="password" type="password" autocomplete="current-password" required>
+                    </label>
+
+                    <p class="form-message" id="authMessage" role="status"></p>
+
+                    <button class="primary-button" id="authSubmitButton" type="submit">Einloggen</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="dashboard-view is-hidden" id="dashboardView" aria-labelledby="dashboardTitle">
+            <div class="dashboard-heading">
+                <div>
+                    <p class="eyebrow">Hauptseite</p>
+                    <h1 id="dashboardTitle">Finanzübersicht</h1>
+                </div>
+                <div class="user-pill" id="userPill">...</div>
+            </div>
+
+            <section class="metric-grid" aria-label="Kontostand Zusammenfassung">
+                <article class="metric-card">
+                    <span>Balance</span>
+                    <strong id="balanceValue">0,00 EUR</strong>
+                </article>
+                <article class="metric-card accent-income">
+                    <span>Einnahmen</span>
+                    <strong id="incomeValue">0,00 EUR</strong>
+                </article>
+                <article class="metric-card accent-expense">
+                    <span>Ausgaben</span>
+                    <strong id="expenseValue">0,00 EUR</strong>
+                </article>
+            </section>
+
+            <section class="workspace-grid">
+                <form class="tool-panel" id="transactionForm">
+                    <div class="panel-heading">
+                        <h2>Neue Transaktion</h2>
+                    </div>
+
+                    <label>
+                        <span>Betrag</span>
+                        <input id="amountInput" name="amount" type="number" step="0.01" min="0.01" placeholder="0.00">
+                    </label>
+
+                    <div class="field-group">
+                        <span>Typ</span>
+                        <div class="segmented-control" aria-label="Transaktionstyp">
+                            <button class="segment is-active" type="button" data-transaction-type="OUTGOING">Ausgabe</button>
+                            <button class="segment" type="button" data-transaction-type="RECEIVING">Einnahme</button>
+                        </div>
+                    </div>
+
+                    <label>
+                        <span>Beschreibung</span>
+                        <input id="descriptionInput" name="description" placeholder="z.B. Einkauf">
+                    </label>
+
+                    <p class="form-message" id="transactionMessage" role="status"></p>
+
+                    <button class="primary-button" type="submit">Speichern</button>
+                </form>
+
+                <section class="tool-panel">
+                    <div class="panel-heading">
+                        <h2>Letzte Aktivität</h2>
+                    </div>
+                    <ul class="activity-list" id="activityList">
+                        <li class="empty-state">Noch keine gespeicherte Transaktion.</li>
+                    </ul>
+                </section>
+            </section>
+        </section>
+    </main>
+</div>
+
+<script src="/app.js?v=4"></script>
+</body>
+</html>
